@@ -1,0 +1,43 @@
+<div style="font-family: Arial; text-align:center; padding:20px;">
+  <h2>Running Security Scan...</h2>
+  <p id="status">Initializing...</p>
+  <div style="width:100%; background:#ddd; border-radius:10px;">
+    <div id="bar" style="width:0%; height:20px; background:#2196f3; border-radius:10px;"></div>
+  </div>
+</div>
+
+<script>
+let progress = 0;
+let messages = [
+  "Checking connection...",
+  "Scanning for vulnerabilities...",
+  "Analyzing link safety...",
+  "Reviewing user actions...",
+  "Finalizing results..."
+];
+
+let bar = document.getElementById("bar");
+let status = document.getElementById("status");
+
+let interval = setInterval(() => {
+  progress += 4;
+  bar.style.width = progress + "%";
+
+  if(progress % 20 === 0){
+    status.innerText = messages[(progress/20)-1];
+  }
+
+  if(progress >= 100){
+    clearInterval(interval);
+    status.innerHTML = `
+      <strong>No threats found ✅</strong><br><br>
+      But… you did just click a random link 😅<br><br>
+      <strong>That’s exactly how scams work.</strong><br><br>
+      ⚠️ Never click unknown links<br>
+      ⚠️ Don’t trust urgency messages<br>
+      ⚠️ Always verify the source<br><br>
+      Stay safe 👊
+    `;
+  }
+}, 250);
+</script>
